@@ -165,9 +165,8 @@ To understand the usage, look at the source code of the <code>GlyphLayoutHelloWo
 We tested the feature with Indian scripts, Thai and Arabic.
 Text extraction may be incorrect or incomplete.</p>
 <p>Another alternative is the new <code>pdfbox-layout-fop</code> artifact which is based on <a href="https://xmlgraphics.apache.org/fop/">Apache FOP</a>.
-It supports only DIN 91379 characters, some ligatures and arabic characters, but not
-complex scripts like in Indian languages. It is an alternative if one wants to avoid AWT but
-needs DIN 91379.
+It supports only DIN 91379 characters, some ligatures and arabic characters, but not on all
+complex scripts. It is an alternative if one wants to avoid AWT but needs DIN 91379.
 To understand the usage, look at the source code of the <code>GlyphLayoutHelloWorldFOP.java</code> example.</p>
 <h3 id="what-fonts-do-i-need-on-my-system%3F" tabindex="-1">What fonts do I need on my system?</h3>
 <p>Windows or Mac usually have the minimum fonts needed. You do need fonts that aren't embedded in PDFs
@@ -295,6 +294,12 @@ and print that one. You should experiment with 300, 600 and 1200 dpi by trying i
 the command-line app.</p>
 <h3 id="what-to-do-if-annotations-aren't-displayed-properly%3F" tabindex="-1">What to do if annotations aren't displayed properly?</h3>
 <p>Try calling <code>PDAcroForm.refreshAppearances()</code> before rendering. This isn't done by default.</p>
+<h3 id="why-are-some-chinese-fonts-rendered-poorly%3F" tabindex="-1">Why are some Chinese fonts rendered poorly?</h3>
+<p>Certain Chinese fonts (MingLiu and DFKai-SB) render poorly because they need
+<a href="https://en.wikipedia.org/wiki/Font_hinting">hinting</a> at any size.
+The problem has been described in <a href="https://issues.apache.org/jira/browse/PDFBOX-3293">PDFBOX-3293</a>
+and has been fixed in version 3.0.9. Hinting can be enabled in the <code>PDFRenderer</code> class and in the
+command line tools.</p>
 <h2 id="pdf-signatures" tabindex="-1">PDF signatures</h2>
 <p><a name="extradata"></a></p>
 <h3 id="ioexception%3A-extra-data-detected-in-stream" tabindex="-1">IOException: Extra data detected in stream</h3>
@@ -413,6 +418,9 @@ This is mostly a developer tool to create your own.</p>
             		</li>
 
                     <li><a href="#what-to-do-if-annotations-aren't-displayed-properly%3F">What to do if annotations aren't displayed properly?</a>
+            		</li>
+
+                    <li><a href="#why-are-some-chinese-fonts-rendered-poorly%3F">Why are some Chinese fonts rendered poorly?</a>
             		</li>
                 </ol>
             		</li>
